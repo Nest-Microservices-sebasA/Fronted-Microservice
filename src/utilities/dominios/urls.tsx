@@ -1,5 +1,5 @@
 export const URLS ={
-    URL_BASE: "https://mi-restaurante-backend.onrender.com",
+    URL_BASE: "http://localhost:3550",
     INICIO_SESION: "/public/access/signin",
     REGISTRO: "/public/registro/usuario",
 
