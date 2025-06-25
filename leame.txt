@@ -1,0 +1,66 @@
+#******************************************#
+#******************************************#
+1. crear el proyecto react 
+npx create-react-app front_siu --template=typescript
+#******************************************#
+#******************************************#
+2. cargar los recursos_plantilla.zip en el src
+#******************************************#
+#******************************************#
+3. definir la estructura de carpetas
+md src/app
+md src/assets
+
+md src/app/public
+md src/app/private
+md src/app/shared
+
+md src/assets/img
+md src/assets/css
+
+md src/models
+md src/services
+md src/routes
+md src/utilities
+
+md src/utilities/dominios
+md src/utilities/funciones
+md src/utilities/misHocks
+
+#******************************************#
+4. instalacion de librerias
+
+npm i bootstrap
+npm i @fortawesome/fontawesome-free
+
+
+npm i react-router-dom
+npm i react-bootstrap
+npm i react-toastify
+npm i react-datetime
+npm i sass
+npm i jssha
+npm i jwt-decode
+
+
+#******************************************#
+5. cargar los css y js en el index
+import 'bootstrap/dist/css/bootstrap.min.css';
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import 'react-toastify/dist/react-toastify.css';
+import 'bootstrap/dist/js/bootstrap.bundle.js'
+import 'sccs/volt.sccs'
+#******************************************#
+6. limpiar los archivos index.css y app.css
+#******************************************#
+#******************************************#
+7. estructura basica componente App.tsx
+#******************************************#
+
+8. cargar el recurso 01_formulario sesion en el componente secion
+ npm run start
+ npm install react-datepicker --save  
+#******************************************#
+npm i simplebar-react
+npm i react-transition-group
+#******************************************#

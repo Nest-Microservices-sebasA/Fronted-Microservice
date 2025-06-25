@@ -1,0 +1,11 @@
+.fondo-sesion {
+    background-image: url('/assets/img/fondoSesion.png'); /* Ajusta la ruta según tu proyecto */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 100vh; /* Asegúrate de que el fondo cubra toda la pantalla */
+}
+
+.rojitofs-4 {
+    color: red;
+}
