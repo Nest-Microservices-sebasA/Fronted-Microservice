@@ -6,7 +6,7 @@ export class Imagen {
   nombrePrivadoImagen: string;
   favoritoImagen: number;
   tipoProducto: string;
-  base64Imagen?: string; // solo si la usas
+  base64Imagen?: string; 
 
   constructor(
     cod: number = 0,

@@ -1,15 +1,9 @@
-export class DatoSesion{
-    public id: number;
-    public nombre: string;
-    public rol: string;
-    public telefono: string;
-    public acceso: string;
+export class DatoSesion {
+  public userId: number;
+  public email: string;
 
-    constructor(cod: number, nom: string, role: string, tel: string, acc:string){
-        this.id = cod;
-        this.nombre = nom;
-        this.rol = role;
-        this.telefono = tel;
-        this.acceso = acc;
-    }
+  constructor(userId: number, email: string) {
+    this.userId = userId;
+    this.email = email;
+  }
 }

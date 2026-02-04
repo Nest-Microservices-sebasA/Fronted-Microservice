@@ -3,21 +3,22 @@ import { URLS } from "../utilities/dominios/urls";
 
 export class ServicioUsuario {
 
-    public static async registrarUsuario(objUsuario: Usuario): Promise<any> {
-        const datosEnviar= {
-            method: "POST",
-            body: JSON.stringify(objUsuario),
-            headers: { "Content-Type": "application/json; chatset=UTF-8" }
-        }
+  public static async registrarUsuario(usuario: Usuario): Promise<any> {
+    const url = URLS.URL_BASE + URLS.REGISTRO;
 
-        const urlEnviar = URLS.URL_BASE + URLS.REGISTRO;
+    const respuesta = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json; charset=UTF-8",
+      },
+      body: JSON.stringify(usuario),
+    });
 
-        const respuesta = fetch(urlEnviar, datosEnviar)
-            .then((res) => res.json())
-            .then((datos) => { return datos })
-            .catch((elError) => { return elError });
-
-        return respuesta;
+    if (!respuesta.ok) {
+      const error = await respuesta.json();
+      throw error;
     }
 
+    return await respuesta.json();
+  }
 }

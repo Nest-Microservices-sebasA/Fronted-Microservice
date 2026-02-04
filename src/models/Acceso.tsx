@@ -1,12 +1,9 @@
-export class Acceso{
-    public codUsuario: number;
-    public nombreAcceso: string;
-    public claveAcceso: string;
+export class Acceso {
+  public email: string;
+  public password: string;
 
-    constructor(cod: number, nom: string, cla: string){
-        this.codUsuario = cod;
-        this.nombreAcceso = nom;
-        this.claveAcceso = cla;
-    }
-
+  constructor(email: string = "", password: string = "") {
+    this.email = email;
+    this.password = password;
+  }
 }

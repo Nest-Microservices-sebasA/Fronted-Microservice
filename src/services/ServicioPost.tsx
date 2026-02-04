@@ -6,7 +6,7 @@ export class ServicioPost {
       method: "POST",
       headers: {
         "Content-Type": "application/json; charset=UTF-8",
-        "authorization": token  // ← corregido aquí
+        "authorization": `Bearer ${token}`  
       },
       body: JSON.stringify(objRegistro)
     };

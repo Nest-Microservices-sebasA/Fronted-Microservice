@@ -1,22 +1,25 @@
 import { URLS } from '../utilities/dominios/urls';
 import { Acceso } from '../models/Acceso';
+
 export class ServicioAcceso {
 
-    public static async iniciarSesion(objAcceso: Acceso): Promise<any> {
-        const datosEnviar= {
-            method: "POST",
-            body: JSON.stringify(objAcceso),
-            headers: { "Content-Type": "application/json; chatset=UTF-8" }
-        }
+  public static async iniciarSesion(objAcceso: Acceso): Promise<any> {
+    const urlEnviar = URLS.URL_BASE + URLS.INICIO_SESION;
 
-        const urlEnviar = URLS.URL_BASE + URLS.INICIO_SESION;
+    const respuesta = await fetch(urlEnviar, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json; charset=UTF-8", 
+      },
+      body: JSON.stringify(objAcceso),
+    });
 
-        const respuesta = fetch(urlEnviar, datosEnviar)
-            .then((res) => res.json())
-            .then((datos) => { return datos })
-            .catch((elError) => { return elError });
+    const data = await respuesta.json();
 
-        return respuesta;
+    if (!respuesta.ok) {
+      throw data; 
     }
 
+    return data;
+  }
 }

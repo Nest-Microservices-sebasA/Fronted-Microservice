@@ -4,7 +4,7 @@ import { Error } from "../app/shared/Error";
 import { Bienvenida } from "../app/private/contenedor/Bienvenida";
 import { lazy } from "react";
 
-import CrearPedido from "../app/private/Pedido/CrearPedido";
+
 
 
 const LazyBienvenida = lazy(()=> import('../app/private/contenedor/Bienvenida').then(()=> ({default: Bienvenida})));
@@ -12,9 +12,9 @@ const LazyError = lazy(()=> import('../app/shared/Error').then(()=>({ default:Er
 
 
 
-const LazyCrearPedido = lazy(() => import('../app/private/Pedido/CrearPedido'));
-const LazyConfirmarPedido = lazy(() => import('../app/private/Pedido/ConfirmacionPedido'));
-const LazyHistorialPedido = lazy(() => import('../app/private/Pedido/HistorialPedido'));
+//const LazyCrearPedido = lazy(() => import('../app/private/Pedido/CrearPedido'));
+//const LazyConfirmarPedido = lazy(() => import('../app/private/Pedido/ConfirmacionPedido'));
+//const LazyHistorialPedido = lazy(() => import('../app/private/Pedido/HistorialPedido'));
 
 
 export const RuteoInterno = () =>{
@@ -26,9 +26,8 @@ export const RuteoInterno = () =>{
             
 
             
-            <Route path="/crearPedido" element={<LazyCrearPedido/>}/>
-            <Route path="/confirmacion-pedido" element={<LazyConfirmarPedido/>}/>
-            <Route path="/Historial" element={<LazyHistorialPedido/>}/>
+            {/*<Route path="/crearPedido" element={<LazyCrearPedido/>>*/}
+            
             
 
 

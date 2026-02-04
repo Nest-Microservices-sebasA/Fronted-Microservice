@@ -3,120 +3,102 @@ import { Nav, Navbar, NavItem } from "react-bootstrap";
 import { Link, useLocation } from "react-router-dom";
 import { CSSTransition } from "react-transition-group";
 import SimpleBar from "simplebar-react";
-import logo from '../../../assets/img/hamburguesa.jpg';
-import fotoSesion from '../../../assets/img/fotoSesion.jpg';
+
+import logo from "../../../assets/img/hamburguesa.jpg";
+import fotoSesion from "../../../assets/img/fotoSesion.jpg";
 import { OPCIONES_MENU } from "../../../utilities/dominios/opcionesMenu";
 
+import "../../../assets/css/MenuLateral.css";
+
 export const MenuLateral = () => {
-    /*inicio logica de negocio   */
-    const [show, setShow] = useState(false);
-    const showClass = show ? "show" : "";
+  const [show, setShow] = useState(false);
+  const ubicacion = useLocation();
+  const [arrOpciones] = useState<any[]>(OPCIONES_MENU);
 
-    const onCollapse = () => setShow(!show);
-    const [arrOpciones] = useState<any[]>(OPCIONES_MENU);
-    const ubicacion = useLocation();
+  const onCollapse = () => setShow(!show);
 
+  return (
+    <>
+      {/* NAVBAR MOBILE */}
+      <Navbar
+        expand={false}
+        collapseOnSelect
+        variant="dark"
+        className="sidebar-mobile d-md-none"
+      >
+        <Navbar.Toggle onClick={onCollapse} />
+      </Navbar>
 
-    /*fin  logica de negocio   */
-    return (
-        <div>
+      {/* SIDEBAR */}
+      <CSSTransition timeout={300} in={show} classNames="sidebar-transition" unmountOnExit>
+        <SimpleBar className="sidebar-container d-md-block">
+          <div className="sidebar-inner">
+            
+            {/* PERFIL MOBILE */}
+            <div className="user-card d-md-none">
+              <img src={fotoSesion} alt="perfil" />
+              <h6>Hola </h6>
+              <button className="btn btn-sm btn-danger">Cerrar sesión</button>
+            </div>
 
-            <Navbar expand={false} collapseOnSelect variant="dark" className="navbar-theme-primary px-4 d-md-none">
-                <Navbar.Brand className="me-lg-5" /* as={Link} to={Routes.DashboardOverview.path} */>
-                    <img src="" className="navbar-brand-light" />
-                </Navbar.Brand>
-                <Navbar.Toggle aria-controls="main-navbar" onClick={onCollapse}>
-                    <span className="navbar-toggler-icon" />
-                </Navbar.Toggle>
-            </Navbar>
-            <CSSTransition timeout={300} in={show} classNames="sidebar-transition">
-                <SimpleBar className={'collapse ${showClass} sidebar d-md-block bg-primary text-white'}>
-                    <div className="sidebar-inner px-4 pt-3">
-                        <div className="user-card d-flex d-md-none align-items-center justify-content-between justify-content-md-center pb-4">
-                            <div className="d-flex align-items-center">
-                                <div className="lg-avatar me-4">
-                                <img src={fotoSesion} className="card-img-top rounded-circle border-white" height={"50px"}  width={"50px"}/>
+            {/* LOGO */}
+            <Link to="/dash" className="sidebar-logo">
+              <img src={logo} alt="logo" />
+              <span>BURGUER JDCS</span>
+            </Link>
 
-                                </div>
-                                <div className="d-block">
-                                    <h6>Hi, Jane</h6>
-                                    <button className="btn btn-sm btn-danger">
-                                        Cerrar Sesion
-                                    </button>
-                                </div>
-                            </div>
-                            <Nav.Link className="collapse-close d-md-none btn-close" onClick={onCollapse}>
-                                <i className="fa fa-x"></i>
-                            </Nav.Link>
-                        </div>
-                        {/*  */}
-                        <ul className="nav flex-column pt-3 pt-md-0">
-                            <li className="nav-item">
-                                <Link to="/dash" className="nav-link d-flex align-items-center">
-                                    <span className="sidebar-icon">
-                                        <img src={logo} alt="" height={"50px"} />
-                                    </span>
-                                    <span className="fst-italic sidebar-text display-5">BURGUER JDCS</span>
-                                </Link>
-                            </li>
-                            {
-                                arrOpciones.map((opcion, indice)=>(
-                                    opcion.hijos?.length?
-                                        /*Aca va la logica para los hijos */
-                                        <NavItem className="nav-item">
-                                            <Link to={opcion.ruta} className="nav-link collapsed py-3"
-                                                data-bs-toggle="collapse" 
-                                                data-bs-target={"#menu"+indice} >
-                                                <span className="sidebar-icon">
-                                                    <i className={opcion.icono}></i>
-                                                </span>
-                                                <span className="sidebar-text">{opcion.titulo}</span>
-                                            </Link>
-                                            <ul id={"menu"+indice} className="flex-column collapse" data-bs-parent="#sidebar-nav">
-                                                {
-                                                opcion.hijos.map((opcionHijo: any, subIndice:any)=>(
-                                                <NavItem className="nav-item" key={'menu' + subIndice}>
-                                                    <Link to={opcionHijo.ruta}
-                                                     className={
-                                                        ubicacion.pathname == opcionHijo.ruta ?
-                                                        "nav-link active bg-secondary-app":
-                                                        "nav-link"
-                                                     }>
-                                                        <span className="sidebar-text">{opcionHijo.titulo}</span>
-                                                    </Link>
-                                                </NavItem>
-                                                ))
+            {/* MENU */}
+            <ul className="nav flex-column mt-4">
+              {arrOpciones.map((opcion, indice) =>
+                opcion.hijos?.length ? (
+                  <NavItem key={indice}>
+                    <Link
+                      to={opcion.ruta}
+                      className="nav-link sidebar-link"
+                      data-bs-toggle="collapse"
+                      data-bs-target={`#menu${indice}`}
+                    >
+                      <i className={opcion.icono}></i>
+                      <span>{opcion.titulo}</span>
+                    </Link>
 
-                                                }
-                                            </ul>
-                                        </NavItem>
-                                    :
-                                    <NavItem className="nav-item" key={indice}>
-                                            <Link to={opcion.ruta} className={
-                                                ubicacion.pathname == opcion.ruta?
-                                                "active bg-secondary-app nav-link text-primary":
-                                                "nav-link"
-
-                                            }>
-                                                <span className="sidebar-icon">
-                                                    <i className={opcion.icono}></i>
-                                                </span>
-                                                <span className="sidebar-text">{opcion.titulo}</span>
-                                            </Link>
-                                        </NavItem>
-                                ))
+                    <ul id={`menu${indice}`} className="collapse sidebar-submenu">
+                      {opcion.hijos.map((hijo: any, sub: number) => (
+                        <li key={sub}>
+                          <Link
+                            to={hijo.ruta}
+                            className={
+                              ubicacion.pathname === hijo.ruta
+                                ? "sidebar-sublink active"
+                                : "sidebar-sublink"
                             }
-                        </ul>
-                    </div>
-                </SimpleBar>
-            </CSSTransition>
-        </div>
-
-    
-
-
-
-
-
-    );
-}
+                          >
+                            {hijo.titulo}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavItem>
+                ) : (
+                  <NavItem key={indice}>
+                    <Link
+                      to={opcion.ruta}
+                      className={
+                        ubicacion.pathname === opcion.ruta
+                          ? "nav-link sidebar-link active"
+                          : "nav-link sidebar-link"
+                      }
+                    >
+                      <i className={opcion.icono}></i>
+                      <span>{opcion.titulo}</span>
+                    </Link>
+                  </NavItem>
+                )
+              )}
+            </ul>
+          </div>
+        </SimpleBar>
+      </CSSTransition>
+    </>
+  );
+};

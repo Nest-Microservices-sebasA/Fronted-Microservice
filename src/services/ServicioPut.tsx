@@ -8,7 +8,7 @@ export class ServicioPut{
             method: "PUT",
             headers: {
                 "Content-Type": "application/json; charset=UTF-8",
-                "authorizaion": token
+                "Authorization": `Bearer ${token}`
 
             },
             body: JSON.stringify(objActualizar)

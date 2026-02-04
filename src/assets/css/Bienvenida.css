@@ -1,72 +1,112 @@
-.landing-container {
+/* ================= CONTENEDOR ================= */
+.feed-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 0 15px;
+  color: #fff;
+}
+
+.feed-titulo {
+  text-align: center;
+  font-weight: 800;
+  margin-bottom: 25px;
+}
+
+
+.crear-post-card {
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  margin-bottom: 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+}
+
+
+.input-post {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 183, 3, 0.3);
+  color: #fff;
+  border-radius: 12px;
+}
+
+.input-post:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #ffb703;
+  box-shadow: 0 0 0 0.2rem rgba(255, 183, 3, 0.25);
+  color: #fff;
+}
+
+
+.btn-publicar {
+  background: linear-gradient(135deg, #ffb703, #fb8500);
+  border: none;
+  border-radius: 30px;
+  padding: 6px 18px;
+  font-weight: 600;
+  color: #121212;
+  transition: all 0.3s ease;
+}
+
+.btn-publicar:hover {
+  transform: translateY(-2px);
+}
+
+
+.post-card {
+  background: rgba(25, 25, 25, 0.88);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+
+.post-header {
   display: flex;
-  justify-content: center;
   align-items: center;
-  min-height: calc(100vh - 60px);
-  padding: 20px;
-  background-color: #f9f9f9;
-}
-
-.content-section {
-  display: flex;
-  flex-direction: column;
-  max-width: 1200px;
-  width: 100%;
-}
-
-.text-content {
-  text-align: left;
-  padding: 20px;
-}
-
-h1 {
-  font-size: 48px;
-  color: #1a1a1a;
   margin-bottom: 10px;
 }
 
-h1 span {
-  color: #6b48ff;
-}
-
-p {
-  color: #666;
-  line-height: 1.5;
-  margin-bottom: 20px;
-}
-
-.buttons {
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffb703, #fb8500);
   display: flex;
-  gap: 15px;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #121212;
 }
 
-.btn-order {
-  background-color: #6b48ff;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 16px;
+.post-info {
+  margin-left: 10px;
+  flex-grow: 1;
 }
 
-.btn-meet {
-  background: none;
-  color: #666;
-  padding: 10px 20px;
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
+.post-info span {
+  display: block;
+  font-size: 0.75rem;
+  color: #cfcfcf;
 }
 
-.image-section {
-  flex: 1;
-  padding: 20px;
+
+.post-text {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: #271f1f;
 }
 
-.meal-image {
-  width: 100%;
-  max-width: 600px;
-  border-radius: 15px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+/* ================= EDITAR ================= */
+.btn-editar {
+  background: transparent;
+  border: 1px solid #ffb703;
+  color: #ffb703;
+  border-radius: 50%;
+  padding: 4px 8px;
+}
+
+.btn-editar:hover {
+  background: #ffb703;
+  color: #121212;
 }

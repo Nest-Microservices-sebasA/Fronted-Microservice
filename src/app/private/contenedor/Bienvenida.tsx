@@ -1,252 +1,353 @@
 import { useEffect, useState } from "react";
-import { Button, Card, Col, Row } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
-import { Hamburguesa } from "../../../models/Hamburguesa";
-import { Bebida } from "../../../models/Bebida";
-import { Acompanamiento } from "../../../models/Acompanamiento";
-import { Salsa } from "../../../models/Salsa";
-import { Adicion } from "../../../models/Adicion";
+import { Button, Card, Form, Spinner, Alert } from "react-bootstrap";
+
 import { ServicioGet } from "../../../services/ServicioGet";
+import { ServicioPost } from "../../../services/ServicioPost";
+import { ServicioPut } from "../../../services/ServicioPut";
 import { URLS } from "../../../utilities/dominios/urls";
-
-// Tipos extendidos con campo de imagen
-type HamburguesaConImagen = Hamburguesa & { imagen: string };
-type BebidaConImagen = Bebida & { imagen: string };
-type AcompanamientoConImagen = Acompanamiento & { imagen: string };
-type SalsaConImagen = Salsa & { imagen: string };
-type AdicionConImagen = Adicion & { imagen: string };
-
-// Utilidad para armar ruta de imagen pública
-const construirURLImagen = (tipo: string, nombreImagen: string) => {
-  return `${URLS.URL_BASE}/img/${tipo}/${nombreImagen}`;
-};
+import { Publicaciones } from "../../../models/Publicaciones";
+import { crearMensaje } from "../../../utilities/funciones/mensaje";
+import "../../../assets/css/Bienvenida.css";
 
 export const Bienvenida = () => {
-  const [hamburguesas, setHamburguesas] = useState<HamburguesaConImagen[]>([]);
-  const [bebidas, setBebidas] = useState<BebidaConImagen[]>([]);
-  const [acompanamientos, setAcompanamientos] = useState<AcompanamientoConImagen[]>([]);
-  const [salsas, setSalsas] = useState<SalsaConImagen[]>([]);
-  const [adiciones, setAdiciones] = useState<AdicionConImagen[]>([]);
-  const navegacion = useNavigate();
+  const [publicaciones, setPublicaciones] = useState<Publicaciones[]>([]);
+  const [nuevoPost, setNuevoPost] = useState("");
+  const [editandoId, setEditandoId] = useState<number | null>(null);
+  const [textoEditado, setTextoEditado] = useState("");
+  const [cargando, setCargando] = useState(false);
+  const [procesando, setProcesando] = useState(false);
+
+ 
+  const obtenerUsuarioLogueado = (): number | null => {
+    try {
+      const datosString = localStorage.getItem("DATOS_SESION");
+      
+      if (!datosString) {
+        console.warn("No hay datos de sesión en localStorage");
+        return null;
+      }
+
+      const usuarioSesion = JSON.parse(datosString);
+      console.log("Datos de sesión parseados:", usuarioSesion);
+
+     
+      const userId = usuarioSesion?.userId || usuarioSesion?.id || null;
+
+      if (!userId) {
+        console.warn("No se encontró userId en los datos de sesión:", usuarioSesion);
+      }
+
+      return userId ? Number(userId) : null;
+    } catch (error) {
+      console.error("Error al parsear datos de sesión:", error);
+      return null;
+    }
+  };
+
+  const [usuarioIdLogueado] = useState<number | null>(obtenerUsuarioLogueado());
+
+  
+  useEffect(() => {
+    
+    console.log("Usuario logueado:", usuarioIdLogueado);
+    console.log("LocalStorage DATOS_SESION:", localStorage.getItem("DATOS_SESION"));
+    console.log("LocalStorage TOKEN:", localStorage.getItem("TOKEN_AUTORIZACION"));
+    
+  }, [usuarioIdLogueado]);
 
   useEffect(() => {
-    obtenerHamburguesas();
-    obtenerBebidas();
-    obtenerAcompanamientos();
-    obtenerSalsas();
-    obtenerAdiciones();
+    cargarPublicaciones();
   }, []);
 
-  const obtenerHamburguesas = async () => {
-    const url = URLS.URL_BASE + URLS.LISTAR_HAMBURGUESA;
-    const respuesta = await ServicioGet.peticionGet(url);
+  const cargarPublicaciones = async () => {
+    try {
+      setCargando(true);
+      const url = URLS.URL_BASE + URLS.LISTAR_PUBLICACIONES;
+      const respuesta = await ServicioGet.peticionGet(url);
 
-    const hamburguesasConImagen = respuesta.map((h: Hamburguesa) => {
-      let imagen = "burguer.png";
-      switch (h.codHamburguesa) {
-        case 1: imagen = "burguer1.png"; break;
-        case 2: imagen = "burguer2.png"; break;
-        case 3: imagen = "burguer3.png"; break;
-        case 4: imagen = "burguer4.png"; break;
-        case 5: imagen = "burguer5.png"; break;
+      console.log("Respuesta del servidor:", respuesta);
+
+      if (Array.isArray(respuesta)) {
+        
+        const publicacionesDisponibles = respuesta.filter(
+          (p: any) => p.available === true
+        );
+
+        const publicacionesMapeadas = publicacionesDisponibles.map(
+          (p: any) =>
+            new Publicaciones(
+              p.id,
+              p.userId,
+              p.message,
+              new Date(p.createdAt)
+            )
+        );
+
+        console.log("Publicaciones mapeadas:", publicacionesMapeadas);
+        setPublicaciones(publicacionesMapeadas);
+      } else {
+        setPublicaciones([]);
       }
-
-      return {
-        ...h,
-        imagen: construirURLImagen("sites", imagen),
-      };
-    });
-
-    setHamburguesas(hamburguesasConImagen);
+    } catch (error) {
+      console.error("Error al cargar publicaciones:", error);
+      crearMensaje("Error", "No se pudieron cargar las publicaciones");
+    } finally {
+      setCargando(false);
+    }
   };
 
-  const obtenerBebidas = async () => {
-    const url = URLS.URL_BASE + URLS.LISTAR_BEBIDAS;
-    const respuesta = await ServicioGet.peticionGet(url);
+  const registrarPublicacion = async () => {
+    if (!nuevoPost.trim()) {
+      crearMensaje("Advertencia", "El mensaje no puede estar vacío");
+      return;
+    }
 
-    const bebidasConImagen = respuesta.map((b: Bebida) => {
-      let imagen = "coca_cola.png";
-      switch (b.codBebida) {
-        case 1: imagen = "limonada.png"; break;
-        case 2: imagen = "gaseosa.png"; break;
-        case 3: imagen = "te.png"; break;
-        case 4: imagen = "agua.png"; break;
-        case 5: imagen = "cerveza.png"; break;
-      }
+    try {
+      setProcesando(true);
+      const url = URLS.URL_BASE + URLS.CREAR_PUBLICACION;
+      const resultado = await ServicioPost.peticionPost(url, {
+        messagePost: nuevoPost.trim(),
+      });
 
-      return {
-        ...b,
-        imagen: construirURLImagen("bebidas", imagen),
-      };
-    });
-
-    setBebidas(bebidasConImagen);
+      console.log("Publicación creada:", resultado);
+      crearMensaje("Éxito", "Publicación creada correctamente");
+      setNuevoPost("");
+      await cargarPublicaciones();
+    } catch (error) {
+      console.error("Error al crear publicación:", error);
+      crearMensaje("Error", "No se pudo crear la publicación");
+    } finally {
+      setProcesando(false);
+    }
   };
 
-  const obtenerAcompanamientos = async () => {
-    const url = URLS.URL_BASE + URLS.LISTAR_ACOMPANAMIENTOS;
-    const respuesta = await ServicioGet.peticionGet(url);
+  const editarPublicacion = async (id: number) => {
+    if (!textoEditado.trim()) {
+      crearMensaje("Advertencia", "El mensaje no puede estar vacío");
+      return;
+    }
 
-    const acompaConImagen = respuesta.map((a: Acompanamiento) => {
-      let imagen = "papas.png";
-      switch (a.codAcompañamiento) {
-        case 1: imagen = "papas.png"; break;
-        case 2: imagen = "cascos.png"; break;
-        case 3: imagen = "batata.png"; break;
-      }
+    try {
+      setProcesando(true);
+      const url = URLS.URL_BASE + URLS.UPDATE_PUBLICACION_POR_ID.replace(
+        ":id",
+        String(id)
+      );
 
-      return {
-        ...a,
-        imagen: construirURLImagen("acompanamiento", imagen),
-      };
-    });
+      console.log("URL de actualización:", url);
+      console.log("Datos a enviar:", { messagePost: textoEditado.trim() });
 
-    setAcompanamientos(acompaConImagen);
+      const resultado = await ServicioPut.peticionPut(url, {
+        messagePost: textoEditado.trim(),
+      });
+
+      console.log("Resultado de actualización:", resultado);
+      crearMensaje("Éxito", "Publicación actualizada correctamente");
+      setEditandoId(null);
+      setTextoEditado("");
+      await cargarPublicaciones();
+    } catch (error) {
+      console.error("Error al editar publicación:", error);
+      crearMensaje("Error", "No se pudo editar la publicación");
+    } finally {
+      setProcesando(false);
+    }
   };
 
-  const obtenerSalsas = async () => {
-    const url = URLS.URL_BASE + URLS.LISTAR_SALSAS;
-    const respuesta = await ServicioGet.peticionGet(url);
-
-    const salsaConImagen = respuesta.map((s: Salsa) => {
-      let imagen = "salsa.png";
-
-      switch (s.codSalsa) {
-        case 1:
-          imagen = "ketchup.png";
-          break;
-        case 2:
-          imagen = "mayonesa.png";
-          break;
-        case 3:
-          imagen = "mostaza.png";
-          break;
-        case 4:
-          imagen = "bbq.png";
-          break;
-        case 5:
-          imagen = "picante.png";
-          break;
-      }
-
-      return {
-        ...s,
-        imagen: construirURLImagen("salsa", imagen),
-      };
-    });
-
-    setSalsas(salsaConImagen);
+  const cancelarEdicion = () => {
+    setEditandoId(null);
+    setTextoEditado("");
   };
 
-  const obtenerAdiciones = async () => {
-    const url = URLS.URL_BASE + URLS.LISTAR_ADICION;
-    const respuesta = await ServicioGet.peticionGet(url);
-
-    const adicionesConImagen = respuesta.map((a: Adicion) => {
-      let imagen = "defecto.png";
-      switch (a.codAdicion) {
-        case 1: imagen = "huevo.png"; break;
-        case 2: imagen = "jalapeños.png"; break;
-        case 3: imagen = "guacamole.png"; break;
-        case 4: imagen = "piña.png"; break;
-        case 5: imagen = "queso.png"; break;
-      }
-
-      return {
-        ...a,
-        imagen: construirURLImagen("adicion", imagen),
-      };
-    });
-
-    setAdiciones(adicionesConImagen);
+  const manejarKeyPress = (e: React.KeyboardEvent, accion: () => void) => {
+    if (e.key === "Enter" && e.ctrlKey) {
+      accion();
+    }
   };
 
   return (
-    <div className="container mt-5">
-      <h2 className="text-center mb-4">Menú</h2>
-      <Button onClick={() => navegacion("/dash/crearPedido")} className="mb-4" variant="success">
-        Hacer Pedido
-      </Button>
+    <div className="feed-container">
+      <h3 className="feed-titulo">Social Feed</h3>
 
-      <h4>Hamburguesas</h4>
-      <Row>
-        {hamburguesas.map((h) => (
-          <Col md={4} key={h.codHamburguesa} className="mb-3">
-            <Card>
-              <Card.Img variant="top" src={h.imagen} onError={(e) => (e.currentTarget.src = construirURLImagen("system", "defecto.png"))} height={200} style={{ objectFit: "cover" }} />
+     
+
+      
+
+      {/* CREAR PUBLICACIÓN */}
+      <Card className="crear-post-card mb-3">
+        <Card.Body>
+          <Form.Control
+            as="textarea"
+            rows={3}
+            placeholder={
+              usuarioIdLogueado
+                ? "¿Qué estás pensando?"
+                : "Inicia sesión para publicar..."
+            }
+            value={nuevoPost}
+            onChange={(e) => setNuevoPost(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && e.ctrlKey && usuarioIdLogueado) {
+                registrarPublicacion();
+              }
+            }}
+            className="input-post"
+            disabled={procesando || !usuarioIdLogueado}
+            maxLength={550}
+          />
+          <div className="d-flex justify-content-between align-items-center mt-2">
+            <small className="text-muted">{nuevoPost.length}/550 caracteres</small>
+            <Button
+              className="btn-publicar"
+              disabled={!nuevoPost.trim() || procesando || !usuarioIdLogueado}
+              onClick={registrarPublicacion}
+            >
+              {procesando ? (
+                <>
+                  <Spinner
+                    as="span"
+                    animation="border"
+                    size="sm"
+                    role="status"
+                    aria-hidden="true"
+                    className="me-2"
+                  />
+                  Publicando...
+                </>
+              ) : (
+                "Publicar"
+              )}
+            </Button>
+          </div>
+        </Card.Body>
+      </Card>
+
+      {/* LOADING INICIAL */}
+      {cargando && (
+        <div className="text-center my-4">
+          <Spinner animation="border" role="status" variant="primary">
+            <span className="visually-hidden">Cargando publicaciones...</span>
+          </Spinner>
+          <p className="text-muted mt-2">Cargando publicaciones...</p>
+        </div>
+      )}
+
+      {/* SIN PUBLICACIONES */}
+      {!cargando && publicaciones.length === 0 && (
+        <Alert variant="info" className="text-center">
+          <Alert.Heading>No hay publicaciones aún</Alert.Heading>
+          <p className="mb-0">Sé el primero en publicar algo 🎉</p>
+        </Alert>
+      )}
+
+      {/* LISTADO DE PUBLICACIONES */}
+      {!cargando &&
+        publicaciones.map((post) => {
+          const esDelUsuario =
+            usuarioIdLogueado !== null && post.userId === usuarioIdLogueado;
+
+          return (
+            <Card key={post.id} className="post-card mb-3">
               <Card.Body>
-                <Card.Title>{h.nombreHamburguesa}</Card.Title>
-                <Card.Text>{h.descripcionHamburguesa}</Card.Text>
-                <Card.Text><b>Precio:</b> ${h.precioHamburguesa}</Card.Text>
+                <div className="post-header">
+                  <div className="avatar">U{post.userId}</div>
+
+                  <div className="post-info">
+                    <strong>Usuario {post.userId}</strong>
+                    {esDelUsuario && (
+                      <span className="badge bg-primary ms-2">Tú</span>
+                    )}
+                    <br />
+                    <span className="text-muted small">
+                      {post.createdAt.toLocaleString("es-ES", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </span>
+                  </div>
+
+                  {esDelUsuario && editandoId !== post.id && (
+                    <Button
+                      size="sm"
+                      className="btn-editar ms-auto"
+                      onClick={() => {
+                        console.log("Editando post:", post.id);
+                        setEditandoId(post.id);
+                        setTextoEditado(post.message);
+                      }}
+                      disabled={procesando}
+                      variant="outline-primary"
+                    >
+                       Editar
+                    </Button>
+                  )}
+                </div>
+
+                {editandoId === post.id ? (
+                  <div className="mt-3">
+                    <Form.Control
+                      as="textarea"
+                      rows={3}
+                      value={textoEditado}
+                      onChange={(e) => setTextoEditado(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && e.ctrlKey) {
+                          editarPublicacion(post.id);
+                        }
+                      }}
+                      className="input-post"
+                      disabled={procesando}
+                      maxLength={550}
+                      autoFocus
+                    />
+                    <div className="d-flex justify-content-between align-items-center mt-2">
+                      <small className="text-muted">
+                        {textoEditado.length}/550 caracteres
+                      </small>
+                      <div className="d-flex gap-2">
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={cancelarEdicion}
+                          disabled={procesando}
+                        >
+                          Cancelar
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="success"
+                          disabled={!textoEditado.trim() || procesando}
+                          onClick={() => editarPublicacion(post.id)}
+                        >
+                          {procesando ? (
+                            <>
+                              <Spinner
+                                as="span"
+                                animation="border"
+                                size="sm"
+                                role="status"
+                                aria-hidden="true"
+                                className="me-1"
+                              />
+                              Guardando...
+                            </>
+                          ) : (
+                            " Guardar"
+                          )}
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <Card.Text className="post-text mt-3">{post.message}</Card.Text>
+                )}
               </Card.Body>
             </Card>
-          </Col>
-        ))}
-      </Row>
-
-      <h4>Bebidas</h4>
-      <Row>
-        {bebidas.map((b) => (
-          <Col md={4} key={b.codBebida} className="mb-3">
-            <Card>
-              <Card.Img variant="top" src={b.imagen} onError={(e) => (e.currentTarget.src = construirURLImagen("system", "defecto.png"))} height={200} style={{ objectFit: "cover" }} />
-              <Card.Body>
-                <Card.Title>{b.nombreBebida}</Card.Title>
-                <Card.Text>{b.descripcionBebida}</Card.Text>
-                <Card.Text><b>Precio:</b> ${b.precioBebida}</Card.Text>
-              </Card.Body>
-            </Card>
-          </Col>
-        ))}
-      </Row>
-
-      <h4>Acompañamientos</h4>
-      <Row>
-        {acompanamientos.map((a) => (
-          <Col md={4} key={a.codAcompañamiento} className="mb-3">
-            <Card>
-              <Card.Img variant="top" src={a.imagen} onError={(e) => (e.currentTarget.src = construirURLImagen("system", "defecto.png"))} height={200} style={{ objectFit: "cover" }} />
-              <Card.Body>
-                <Card.Title>{a.nombreAcompañamiento}</Card.Title>
-                <Card.Text>{a.descripcionAcompañamiento}</Card.Text>
-                <Card.Text><b>Precio:</b> ${a.precioAcompañamiento}</Card.Text>
-              </Card.Body>
-            </Card>
-          </Col>
-        ))}
-      </Row>
-
-      <h4>Salsas</h4>
-      <Row>
-        {salsas.map((s) => (
-          <Col md={4} key={s.codSalsa} className="mb-3">
-            <Card>
-              <Card.Img variant="top" src={s.imagen} onError={(e) => (e.currentTarget.src = construirURLImagen("system", "defecto.png"))} height={200} style={{ objectFit: "cover" }} />
-              <Card.Body>
-                <Card.Title>{s.nombreSalsa}</Card.Title>
-                <Card.Text>{s.descripcionSalsa}</Card.Text>
-                <Card.Text><b>Precio:</b> ${s.precioSalsa}</Card.Text>
-              </Card.Body>
-            </Card>
-          </Col>
-        ))}
-      </Row>
-
-      <h4>Adiciones</h4>
-      <Row>
-        {adiciones.map((a) => (
-          <Col md={4} key={a.codAdicion} className="mb-3">
-            <Card>
-              <Card.Img variant="top" src={a.imagen} onError={(e) => (e.currentTarget.src = construirURLImagen("system", "defecto.png"))} height={200} style={{ objectFit: "cover" }} />
-              <Card.Body>
-                <Card.Title>{a.nombreAdicion}</Card.Title>
-                <Card.Text>{a.descripcionAdicion}</Card.Text>
-                <Card.Text><b>Precio:</b> ${a.precioAdicion}</Card.Text>
-              </Card.Body>
-            </Card>
-          </Col>
-        ))}
-      </Row>
+          );
+        })}
     </div>
   );
 };

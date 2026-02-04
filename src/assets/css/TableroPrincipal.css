@@ -1,0 +1,72 @@
+/* ================= CONTENEDOR GENERAL ================= */
+.tablero-container {
+  display: flex;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1c1c1c, #0e0e0e);
+  color: #fff;
+  overflow: hidden; /* controla el layout general */
+}
+
+/* ================= CONTENIDO PRINCIPAL ================= */
+.tablero-content {
+  flex-grow: 1;
+  padding: 20px;
+  margin-left: 260px; /* ancho del menú lateral */
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= CABECERA ================= */
+.tablero-header {
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+
+  /* 🔥 CLAVE PARA DROPDOWN */
+  position: relative;
+  z-index: 1050;
+}
+
+/* ================= CUERPO ================= */
+.tablero-body {
+  background: rgba(25, 25, 25, 0.88);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
+  min-height: calc(100vh - 160px);
+
+  /* 🔥 IMPORTANTE: NO CORTAR DROPDOWNS */
+  overflow-x: visible;
+  overflow-y: auto;
+
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= DROPDOWNS (BOOTSTRAP FIX) ================= */
+.dropdown-menu {
+  z-index: 2000 !important;
+}
+
+/* ================= SCROLL BONITO ================= */
+.tablero-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tablero-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #ffb703, #fb8500);
+  border-radius: 10px;
+}
+
+/* ================= MEJORA VISUAL DROPDOWN ================= */
+.dashboard-dropdown {
+  backdrop-filter: blur(12px);
+  background: rgba(25, 25, 25, 0.95);
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 183, 3, 0.2);
+}

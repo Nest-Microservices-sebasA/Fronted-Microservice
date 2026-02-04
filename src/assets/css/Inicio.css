@@ -1,0 +1,114 @@
+/* ================= NAVBAR ================= */
+.navbar-custom {
+  background: rgba(15, 15, 15, 0.75);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.navbar-brand-custom {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #f8f9fa !important;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.navbar-brand-custom:hover {
+  color: #ffb703 !important;
+}
+
+/* ================= BOTONES ================= */
+.btn-outline-custom {
+  border: 1px solid #ffb703;
+  color: #ffb703;
+  background: transparent;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-custom:hover {
+  background: #ffb703;
+  color: #121212;
+  transform: translateY(-2px);
+}
+
+.btn-primary-custom {
+  background: linear-gradient(135deg, #ffb703, #fb8500);
+  border: none;
+  padding: 8px 22px;
+  border-radius: 30px;
+  color: #121212;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(255, 183, 3, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(255, 183, 3, 0.6);
+}
+
+/* ================= FONDO ================= */
+.inicio-fondo {
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Overlay oscuro elegante */
+.inicio-fondo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.75),
+    rgba(0, 0, 0, 0.85)
+  );
+  z-index: 1;
+}
+
+/* ================= CONTENIDO ================= */
+.inicio-overlay {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 750px;
+  padding: 20px;
+}
+
+/* ================= TEXTO ================= */
+.titulo-principal {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.titulo-principal span {
+  color: #ffb703;
+}
+
+.subtitulo {
+  font-size: 1.2rem;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .titulo-principal {
+    font-size: 2.3rem;
+  }
+
+  .subtitulo {
+    font-size: 1rem;
+  }
+}

@@ -7,7 +7,7 @@ export class ServicioGet{
             method: "GET",
             headers: {
                 "Content-Type": "application/json; charset=UTF-8",
-                "authorization": token
+                "authorization": `Bearer ${token}`
 
             }
         }

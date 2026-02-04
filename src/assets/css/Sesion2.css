@@ -1,0 +1,118 @@
+/* ================= FONDO ================= */
+.sesion-fondo {
+  min-height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.95)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ================= CARD ================= */
+.sesion-card {
+  background: rgba(20, 20, 20, 0.88);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 35px 30px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  color: #fff;
+}
+
+/* ================= TITULOS ================= */
+.sesion-titulo {
+  font-size: 1.9rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.sesion-titulo span {
+  color: #ffb703;
+}
+
+.sesion-subtitulo {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #cfcfcf;
+  margin-bottom: 25px;
+}
+
+/* ================= FORM ================= */
+.form-label {
+  font-size: 0.85rem;
+  color: #e0e0e0;
+}
+
+.form-control {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 183, 3, 0.3);
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #ffb703;
+  box-shadow: 0 0 0 0.2rem rgba(255, 183, 3, 0.25);
+  color: #fff;
+}
+
+.icono-input {
+  background: transparent;
+  border: 1px solid rgba(255, 183, 3, 0.3);
+  color: #ffb703;
+  border-radius: 12px 0 0 12px;
+}
+
+/* ================= BOTON ================= */
+.btn-sesion {
+  background: linear-gradient(135deg, #ffb703, #fb8500);
+  border: none;
+  border-radius: 30px;
+  padding: 10px;
+  font-weight: 600;
+  color: #121212;
+  box-shadow: 0 10px 25px rgba(255, 183, 3, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-sesion:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(255, 183, 3, 0.6);
+}
+
+/* ================= FOOTER ================= */
+.sesion-footer {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #cfcfcf;
+}
+
+.sesion-footer a {
+  color: #ffb703;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sesion-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 480px) {
+  .sesion-card {
+    padding: 25px 20px;
+  }
+
+  .sesion-titulo {
+    font-size: 1.6rem;
+  }
+}

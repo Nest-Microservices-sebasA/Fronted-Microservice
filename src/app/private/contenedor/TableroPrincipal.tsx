@@ -1,26 +1,36 @@
-import { RuteoInterno } from "../../../routes/RuteoInterno"
-import { Cabecera } from "./Cabecera"
-import { MenuLateral } from "./MenuLateral"
+import { RuteoInterno } from "../../../routes/RuteoInterno";
+import { Cabecera } from "./Cabecera";
+import { MenuLateral } from "./MenuLateral";
+
+import "../../../assets/css/TableroPrincipal.css";
 
 export const TableroPrincipal = () => {
 
-    /* Inicio: logica de negocio */
-    /* Fin: logica de negocio */
-    return (
-        <div> 
-            <MenuLateral/>
-            <main className="content">
-                <Cabecera />
-                <div className="m-2">
-                    <RuteoInterno />
-                </div>
-                    
-            
+  /* ===============================
+     Lógica de negocio
+     =============================== */
 
-            </main>
+  return (
+    <div className="tablero-container">
 
-         </div>   
-            
-            
-    );
-}
+      
+      <MenuLateral />
+
+     
+      <main className="tablero-content">
+
+       
+        <div className="tablero-header">
+          <Cabecera />
+        </div>
+
+       
+        <div className="tablero-body">
+          <RuteoInterno />
+        </div>
+
+      </main>
+
+    </div>
+  );
+};
